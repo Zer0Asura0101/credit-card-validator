@@ -1,0 +1,28 @@
+namespace CreditCardValidator.Core
+{
+    public static class LuhnValidator
+    {
+        public static bool Validar(string numero)
+        {
+            int soma = 0;
+            bool alternar = false;
+
+            for (int i = numero.Length - 1; i >= 0; i--)
+            {
+                int n = int.Parse(numero[i].ToString());
+
+                if (alternar)
+                {
+                    n *= 2;
+                    if (n > 9)
+                        n -= 9;
+                }
+
+                soma += n;
+                alternar = !alternar;
+            }
+
+            return soma % 10 == 0;
+        }
+    }
+}

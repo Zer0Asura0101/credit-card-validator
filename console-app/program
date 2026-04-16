@@ -1,0 +1,10 @@
+using CreditCardValidator.Core;
+
+Console.WriteLine("Digite o número do cartão:");
+string numero = Console.ReadLine();
+
+bool valido = LuhnValidator.Validar(numero);
+string bandeira = CardBrandDetector.DetectarBandeira(numero);
+
+Console.WriteLine($"Válido: {valido}");
+Console.WriteLine($"Bandeira: {bandeira}");

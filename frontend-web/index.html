@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validador de Cartão de Crédito</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2em;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .input-hint {
+            font-size: 0.85em;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .result {
+            margin-top: 30px;
+            display: none;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            background-color: #f8f9ff;
+        }
+
+        .result.valid {
+            border-left-color: #4caf50;
+            background-color: #f1f8f4;
+        }
+
+        .result.invalid {
+            border-left-color: #f44336;
+            background-color: #fef5f5;
+        }
+
+        .result-title {
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            font-size: 0.95em;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .result-value {
+            color: #333;
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+        }
+
+        .status-valid {
+            color: #4caf50;
+            font-weight: 700;
+        }
+
+        .status-invalid {
+            color: #f44336;
+            font-weight: 700;
+        }
+
+        .error-message {
+            display: none;
+            padding: 15px;
+            background-color: #ffebee;
+            border-left: 5px solid #f44336;
+            color: #c62828;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-size: 0.95em;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .info-box {
+            background-color: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+            font-size: 0.9em;
+            color: #1565c0;
+        }
+
+        .brand-logo {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.85em;
+        }
+
+        .brand-logo.visa {
+            background-color: #1a1f71;
+            color: white;
+        }
+
+        .brand-logo.mastercard {
+            background-color: #eb001b;
+            color: white;
+        }
+
+        .brand-logo.amex {
+            background-color: #006fcf;
+            color: white;
+        }
+
+        .brand-logo.elo {
+            background-color: #e31937;
+            color: white;
+        }
+
+        .brand-logo.discover {
+            background-color: #ff6000;
+            color: white;
+        }
+
+        .brand-logo.unknown {
+            background-color: #9e9e9e;
+            color: white;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+                margin-bottom: 25px;
+            }
+
+            input[type="text"],
+            button {
+                font-size: 16px; /* Evita zoom no iOS */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏦 Validador de Cartão</h1>
+
+        <div class="info-box">
+            💡 Digite o número do seu cartão para validação (apenas números)
+        </div>
+
+        <form id="cardForm" onsubmit="event.preventDefault(); validarCartao();">
+            <div class="form-group">
+                <label for="cardNumber">Número do Cartão</label>
+                <input 
+                    type="text" 
+                    id="cardNumber" 
+                    placeholder="1234 5678 9012 3456"
+                    maxlength="23"
+                    inputmode="numeric"
+                    autocomplete="off"
+                >
+                <div class="input-hint">Digite 13 a 19 dígitos</div>
+            </div>
+
+            <button type="submit">Validar Cartão</button>
+        </form>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p style="margin-top: 10px; color: #667eea;">Validando...</p>
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+
+        <div class="result" id="result">
+            <div class="result-title" id="resultTitle"></div>
+            <div class="result-item">
+                <span class="result-label">Status:</span>
+                <span class="result-value" id="statusValue"></span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Bandeira:</span>
+                <span class="result-value" id="brandValue"></span>
+            </div>
+            <div class="result-item">
+                <span class="result-label">Número (Mascarado):</span>
+                <span class="result-value" id="maskedValue"></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

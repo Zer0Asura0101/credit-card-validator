@@ -1,0 +1,6 @@
+@Credit_Card_Validator_HostAddress = http://localhost:5291
+
+GET {{Credit_Card_Validator_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

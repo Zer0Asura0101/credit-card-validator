@@ -1,0 +1,32 @@
+using System.Linq;
+
+namespace CreditCardValidator.Core
+{
+    public static class CardBrandDetector
+    {
+        public static string DetectarBandeira(string numero)
+        {
+            numero = numero.Replace(" ", "");
+
+            if (numero.StartsWith("4"))
+                return "Visa";
+
+            if (int.Parse(numero.Substring(0, 2)) >= 51 &&
+                int.Parse(numero.Substring(0, 2)) <= 55)
+                return "MasterCard";
+
+            if (int.Parse(numero.Substring(0, 4)) >= 2221 &&
+                int.Parse(numero.Substring(0, 4)) <= 2720)
+                return "MasterCard";
+
+            if (numero.StartsWith("34") || numero.StartsWith("37"))
+                return "American Express";
+
+            string[] elo = { "4011", "4312", "4389", "4514", "4576", "5041", "5067" };
+            if (elo.Any(e => numero.StartsWith(e)))
+                return "Elo";
+
+            return "Desconhecida";
+        }
+    }
+}

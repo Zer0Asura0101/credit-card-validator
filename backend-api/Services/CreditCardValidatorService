@@ -1,0 +1,17 @@
+using CreditCardValidator.Core;
+
+namespace CreditCardValidator.Services
+{
+    public class CreditCardValidatorService
+    {
+        public object ValidarCartao(string numero)
+        {
+            return new
+            {
+                numero,
+                valido = LuhnValidator.Validar(numero),
+                bandeira = CardBrandDetector.DetectarBandeira(numero)
+            };
+        }
+    }
+}

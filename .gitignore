@@ -1,0 +1,111 @@
+# Git ignore patterns for C# / .NET / ASP.NET projects
+
+# Build directories
+bin/
+obj/
+publish/
+.vs/
+.vscode/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio cache/options
+.vs/
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# Rider
+.idea/
+.idea_modules/
+*.sln.iml
+
+# Local user-specific files
+appsettings.local.json
+appsettings.*.local.json
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+
+# Test Results
+TestResults/
+*.trx
+
+# Coverage
+coverage/
+*.opencover.xml
+*.codecov
+
+# IDE settings
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+*~
+
+# Log files
+*.log
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Package/publish outputs
+artifacts/
+
+# Deployment artifacts
+deploy/
+dist/
+
+# Build artifacts
+*.dll
+*.exe
+*.pdb
+
+# Node modules (if using any JavaScript tooling)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Optional REPL history
+.repl_history
+
+# Rider
+.idea_modules/
+*.sln.iml
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+.directory
+
+# Custom local paths
+local/
+temp/
+.local/
